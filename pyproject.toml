@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zpt"
+version = "7.0.14"
+description = "Interactive Zabbix administration shell"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.28",
+]
+
+[project.optional-dependencies]
+smb = [
+    "impacket>=0.11",
+]
+
+[project.scripts]
+zpt = "zpt:main"
+
+[tool.setuptools]
+py-modules = ["zpt", "main"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["core*", "plugins*", "formatter*"]
+exclude = ["tests*"]
